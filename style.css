@@ -1,0 +1,315 @@
+/* ==========================================================
+   안성인삼농협 — 브랜드 컬러 시스템
+   Deep Ginseng Green / Antique Gold / Loess Terracotta / Cream
+   ========================================================== */
+:root{
+  --color-forest:      #1F3A2E;   /* 짙은 인삼잎 그린 - 메인 다크 */
+  --color-forest-deep: #142A20;   /* 헤더/푸터용 더 짙은 그린 */
+  --color-gold:        #C6A15B;   /* 홍삼 금빛 - 포인트 */
+  --color-gold-soft:   #E8D7AE;   /* 옅은 금빛 - 라인/배경 */
+  --color-soil:        #9C6644;   /* 안성 황토색 - 보조 포인트 */
+  --color-cream:       #FAF6EC;   /* 크림 배경 */
+  --color-cream-deep:  #F2ECDC;   /* 카드 배경 */
+  --color-ink:         #2B2620;   /* 본문 텍스트 */
+  --color-ink-soft:    #6B6258;   /* 보조 텍스트 */
+  --shadow-card: 0 10px 30px -12px rgba(31, 58, 46, 0.25);
+  --shadow-card-hover: 0 18px 40px -14px rgba(31, 58, 46, 0.35);
+}
+
+*{
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+
+html{ scroll-behavior: smooth; }
+
+body{
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5{
+  font-family: 'Noto Serif KR', serif;
+  color: var(--color-forest);
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+ul>li{
+  list-style: none;
+}
+
+img{
+  width: 100%;
+}
+
+h1 img{
+  width: 200px;
+}
+
+/* ---------- 상단 헤더 ---------- */
+.bg-dark{
+  background: var(--color-forest-deep) !important;
+}
+
+.p-5.bg-dark.text-white.text-center{
+  padding: 4rem 1.5rem 3rem !important;
+  border-bottom: 1px solid rgba(198, 161, 91, 0.35);
+}
+
+.p-5.bg-dark.text-white.text-center p{
+  max-width: 620px;
+  margin: 1.2rem auto 0;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-soft);
+}
+
+/* ---------- 내비게이션 ---------- */
+.navbar.bg-dark{
+  background: var(--color-forest) !important;
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.navbar-nav{
+  gap: 2.5rem;
+}
+
+.navbar-nav .nav-link{
+  color: var(--color-gold-soft) !important;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  position: relative;
+  padding: 0.6rem 0.2rem !important;
+  transition: color 0.25s ease;
+}
+
+.navbar-nav .nav-link::after{
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active{
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after{
+  width: 100%;
+}
+
+.navbar-nav .nav-link.disabled{
+  color: rgba(232, 215, 174, 0.4) !important;
+}
+
+/* ---------- 섹션 공통 ---------- */
+section{
+  padding: 70px 0;
+}
+
+section h2{
+  font-weight: 700;
+}
+
+.fakeimg{
+  background: var(--color-cream-deep);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- sec1 : 인트로 ---------- */
+.sec1 h2{
+  font-size: 2.75rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.sec1 h5{
+  text-align: center;
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  font-weight: 400;
+  max-width: 640px;
+  margin: 1rem auto 2.5rem;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.sec1 .fakeimg{
+  min-height: 320px;
+}
+
+/* ---------- sec2 : 2단 카드 ---------- */
+.sec2{
+  display: flex;
+  gap: 2rem;
+}
+
+.sec2 > div{
+  background: #fff;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 14px;
+  padding: 1.8rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sec2 > div:hover{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.sec2 h2{
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--color-gold);
+  padding-left: 0.7rem;
+}
+
+.sec2 .fakeimg{
+  min-height: 200px;
+  margin-bottom: 1rem;
+  box-shadow: none;
+}
+
+.sec2 p{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- sec3 : 3단 카드 (황토 포인트) ---------- */
+.sec3{
+  background: var(--color-cream-deep);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+}
+
+.sec3>h2{
+  font-weight: 700;
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  color: var(--color-soil);
+  margin-bottom: 0.5rem;
+}
+
+.sec3>div{
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.6rem;
+  flex: 1 1 280px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.sec3>div:hover{
+  transform: translateY(-6px);
+}
+
+.sec3>div>h2{
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.sec3 h2{
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.sec3 .fakeimg{
+  min-height: 170px;
+  margin-bottom: 1rem;
+}
+
+.sec3 p{
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+}
+
+/* ---------- sec4 : 4단 카드 (진한 그린 배경) ---------- */
+.sec4{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.sec4>div{
+  flex: 1 1 220px;
+  background: var(--color-forest);
+  color: var(--color-gold-soft);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sec4>div:hover{
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.sec4 h2{
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.sec4 .fakeimg{
+  height: 160px;
+  overflow: hidden;
+  box-shadow: none;
+  background: rgba(255,255,255,0.08);
+}
+
+.sec4 p{
+  font-size: 0.88rem;
+  color: var(--color-gold-soft);
+}
+
+/* ---------- 푸터 ---------- */
+footer.bg-dark{
+  background: var(--color-forest-deep) !important;
+}
+
+footer>ul{
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+footer>ul>li>a{
+  display: block;
+  padding: 0 10px;
+  color: var(--color-gold-soft);
+  font-size: 0.9rem;
+}
+
+footer p{
+  color: rgba(232, 215, 174, 0.6);
+  font-size: 0.85rem;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 767px){
+  .sec2{ flex-direction: column; }
+  .navbar-nav{ gap: 1.2rem; flex-wrap: wrap; }
+  .sec1 h2{ font-size: 2rem; }
+}
